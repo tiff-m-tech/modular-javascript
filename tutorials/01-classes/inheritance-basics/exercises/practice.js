@@ -21,10 +21,21 @@ class BaseHero {
     3. Assign 'this.equippedShield' to the incoming 'shieldType' argument.
 */
 
+class Warrior extends BaseHero {
+	constructor(heroName, shieldType) {
+		super(heroName);
+		this.equippedShield = shieldType;
+	}
+}
+
 /* 
     TODO: Create a new warrior and log a description using properties from both 
     Warrior and BaseHero.
 */
+
+let warrior1 = new Warrior("Thor", "iron");
+console.log(warrior1);
+console.log(`${warrior1.name} uses a ${warrior1.equippedShield} shield.`);
 
 /** EXERCISE 2: REPAIRING THE EXTENDED PET BLUEPRINT **/
 
@@ -39,7 +50,8 @@ class CompanionAnimal {
     property.
 */
 class Griffin extends CompanionAnimal {
-	constructor(flightSpeed) {
+	constructor(petName, flightSpeed) {
+		super(petName);
 		this.speed = flightSpeed;
 	}
 }
@@ -48,3 +60,7 @@ class Griffin extends CompanionAnimal {
     TODO: Create a new griffin with both a name and speed, then log a description 
     using both properties.
 */
+
+let companion1 = new Griffin("Wilslow", 25);
+console.log(companion1);
+console.log(`My companions name is ${companion1.name} and their speed is ${companion1.speed} mph.`);
