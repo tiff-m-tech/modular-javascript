@@ -17,25 +17,44 @@ class GameHero {
         It should take no parameters. Inside, add 25 to 'this.health' and return 
         a template literal string stating: "[name] drinks a potion and heals! Health: [health]"
     */
+	drinkPotion() {
+		this.health += +25;
+		return `${this.name} drinks a potion and heals! Health: ${this.health}`;
+	}
 }
 
 const champion = new GameHero("Arthur");
 
 // TODO: Test your newly engineered action and print the result.
 
+console.log(champion.health);
+
+console.log(champion.drinkPotion());
+
+console.log(champion.health);
+
 /** EXERCISE 2: CLEANING UP THE MEMORY TRAP **/
+
+// class EnemyOrc {
+// 	constructor(orcName) {
+// 		this.name = orcName;
+// 		this.rageMeter = 0;
+// 		// POOR ARCHITECTURE: This function gets copied into memory over and over!
+// 		this.gainRage = () => {
+// 			this.rageMeter += 20;
+// 			return `${this.name} growls! Rage increased to ${this.rageMeter}.`;
+// 		};
+// 	}
 
 class EnemyOrc {
 	constructor(orcName) {
 		this.name = orcName;
 		this.rageMeter = 0;
-		// POOR ARCHITECTURE: This function gets copied into memory over and over!
-		this.gainRage = () => {
-			this.rageMeter += 20;
-			return `${this.name} growls! Rage increased to ${this.rageMeter}.`;
-		};
 	}
-
+	gainRage() {
+		this.rageMeter += 20;
+		return `${this.name} growls! Rage increased to ${this.rageMeter}.`;
+	}
 	/*
         TODO: Look at the bad implementation above, then move it out of the constructor.
         Remember that the syntax changes when you are no longer storing it as a property
