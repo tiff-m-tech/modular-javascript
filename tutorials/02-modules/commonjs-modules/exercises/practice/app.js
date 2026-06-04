@@ -7,6 +7,8 @@
 
 /** EXERCISE: REPAIRING THE EXPORT COUPLING **/
 
+const config = require("./settings.js");
+
 /*
     TODO: Write the matching CommonJS import statement to 'require' the 
     settings module from its relative file path ("./settings.js"). 
@@ -14,5 +16,5 @@
     in the log statements with the correct references.
 */
 
-console.log(`Welcome to ${null}!`);
-console.log(`Maximum allowed team size: ${null} players.`);
+console.log(`Welcome to ${config.gameTitle}!`);
+console.log(`Maximum allowed team size: ${config.maxPartySize} players.`);

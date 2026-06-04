@@ -30,9 +30,21 @@ class AirShip extends CoreVehicle {
     3. Save 'cannonsCount' locally to an internal property named 'this.weaponsCount'.
 */
 
+class WarAirShip extends AirShip {
+	constructor(vesselName, flightAltitude, cannonsCount) {
+		super(vesselName, flightAltitude);
+		this.weaponsCount = cannonsCount;
+	}
+}
+
 /* 
     TODO: Create a new ship and log a description that uses properties from all three classes.
 */
+
+let newShip = new WarAirShip("Space Ship", 7839, 5);
+console.log(
+	`The ${newShip.name} can fly up to the altitude of ${newShip.altitude} and has ${newShip.weaponsCount} cannons!`
+);
 
 /** EXERCISE 2: DECODING THE RELAY ORDER **/
 
@@ -54,12 +66,17 @@ class CursedSword extends WeaponItem {
         TODO: Fix the constructor so that it instantiates a cursed sword properly.
         You will need to fix it in more than one way!
     */
-	constructor(curseEffect) {
-		this.curse = curseEffect;
+	constructor(power, curseEffect) {
 		super(power);
+		this.curse = curseEffect;
 	}
 }
 
 /* 
     TODO: Create a shadow blade and log a description using properties from all classes.
 */
+
+const shadowBlade = new CursedSword(85, "Life Drain");
+console.log(
+	`\nYou drew the sword! Damage: ${shadowBlade.damage}. Curse type: ${shadowBlade.curse}. Item storable status: ${shadowBlade.isStorable}`
+);
